@@ -6,6 +6,7 @@
 <title>المرجع الرمضاني الشامل | عبد الله عبد الفتاح</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+    
 :root {
 --bg: #070f1e;
 --bg-soft: #0d1b33;
@@ -276,8 +277,7 @@ padding-left: 4px;
 }
 .juz-item {
 background: #0a162b;
-border: 1px solid rgba(255, 255, 255, 0.08);
-border-radius: 12px;
+border: 1px solid rgba(255, 255, 255, 0.08);border-radius: 12px;
 padding: 10px;
 cursor: pointer;
 transition: 0.2s;
@@ -361,20 +361,6 @@ border-radius: 16px;
 border: 1px solid var(--card-border);
 display: block;
 }
-.versus-box {
-background: #0a162b;
-border: 1px solid var(--card-border);
-border-radius: 14px;
-padding: 16px;
-margin-top: 14px;
-}
-.versus-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-font-weight: 700;
-margin-bottom: 6px;
-}
 .history-list {
 display: grid;
 gap: 10px;
@@ -454,7 +440,40 @@ z-index: 999;
 }
 .toast.show { opacity: 1; }
 </style>
-</head>
+<style>
+@media (max-width: 700px) {
+  html { scroll-padding-top: 115px; }
+  .container { width: 94%; }
+  .nav { gap: 6px; padding: 8px 0; }
+  .brand { font-size: 1.3rem; }
+  .nav-links { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a, .sound-toggle { flex-shrink: 0; white-space: nowrap; }
+  .nav-links a { border-color: var(--card-border); }
+  .sound-toggle { order: -1; }
+  .hero { padding: 28px 0 16px; }
+  .hero p { font-size: 0.95rem; }
+  section { padding: 22px 0; }
+  .section-title h2 { font-size: 1.55rem; }
+  .card { padding: 15px; }
+  .creator-card { padding: 24px 15px; }
+  .grid-2, .card-maker-grid, .duas-grid { grid-template-columns: minmax(0, 1fr); }
+  .prayer-grid, .quran-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .prayer-top { flex-direction: column; align-items: stretch; }
+  #citySelect { width: 70%; }
+  .filter-group { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .chip { flex-shrink: 0; white-space: nowrap; }
+  #hadithSelect, #zikrSelect, #targetSelect { width: 100%; }
+  .btn { justify-content: center; text-align: center; min-height: 42px; }
+  .hero .actions, .creator-card .actions { flex-direction: column; }
+  .hadith-box .actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hadith-text { font-size: 1.3rem; }
+  select, input, textarea { font-size: 16px; }
+  .tasbih-btn { width: 180px; height: 180px; touch-action: manipulation; user-select: none; }
+  .toast { width: max-content; max-width: 90%; text-align: center; }
+}
+</style></head>
+
 <body>
 
 <header>
@@ -464,7 +483,6 @@ z-index: 999;
 <a href="#prayers">مواقيت الصلاة</a>
 <a href="#hadiths">أحاديث صحيحة</a>
 <a href="#quran">ورد القرآن</a>
-<a href="#challenge">تحدي الأصحاب</a>
 <a href="#duas">الأدعية</a>
 <a href="#tasbih">السبحة</a>
 <a href="#cards">كارت تهنئة</a>
@@ -479,7 +497,7 @@ z-index: 999;
 <section class="hero">
 <div class="hero-badge">رمضان كريم • مرجع يومي عملي</div>
 <h1>كل ما تحتاجه في شهر رمضان في مكان واحد</h1>
-<p>مواقيت الصلاة مع العد التنازلي والتنبيه الصوتي، 30 حديثاً صحيحاً من البخاري ومسلم، جدول ختمة القرآن، تحدي بين الأصحاب، متتبع العبادات، الأدعية الموثقة، صانع كروت التهنئة، وسجل محفوظ تلقائياً.</p>
+<p>مواقيت الصلاة مع العد التنازلي والتنبيه الصوتي، 30 حديثاً صحيحاً من البخاري ومسلم، جدول ختمة القرآن، متتبع العبادات، أدعية مختارة بمصادرها، صانع كروت التهنئة، وسجل محفوظ تلقائياً.</p>
 <div class="actions">
 <button class="btn" id="shareSiteWa">مشاركة الموقع عبر واتساب</button>
 <button class="btn btn-outline" id="copySiteLink">نسخ رابط الموقع</button>
@@ -506,12 +524,12 @@ z-index: 999;
 <option value="aswan">أسوان</option>
 </select>
 </div>
-<div class="countdown-box">
+<div class="countdown-box" style="visibility:hidden">
 <span id="nextPrayerLabel">الصلاة القادمة</span>
 <strong id="countdownTimer">00:00:00</strong>
 </div>
 </div>
-<div class="prayer-grid" id="prayerGrid"></div>
+<div class="prayer-grid" id="prayerGrid" style="visibility:hidden"></div>
 </div>
 </section>
 
@@ -565,49 +583,6 @@ z-index: 999;
 </div>
 <div class="progress-wrap"><div class="progress-bar" id="trackerProgressBar"></div></div>
 <div class="tracker-list" id="trackerList"></div>
-</div>
-</div>
-</section>
-
-<section id="challenge">
-<div class="section-title">
-<h2>تحدي الأصحاب في رمضان</h2>
-<p>شارك كود التحدي الخاص بك مع صاحبك وقارنوا تقدمكم في القرآن والعبادات</p>
-</div>
-<div class="card">
-<div class="grid-2">
-<div>
-<div class="form-group">
-<label>اسمك في التحدي</label>
-<input type="text" id="myChallengeName" placeholder="مثال: عبد الله">
-</div>
-<div class="form-group">
-<label>كود تحديك الحالي (يتحدث تلقائياً حسب إنجازك)</label>
-<input type="text" id="myChallengeCode" readonly>
-</div>
-<div class="actions" style="justify-content:flex-start;">
-<button class="btn btn-sm" id="copyChallengeCode">نسخ الكود</button>
-<button class="btn btn-outline btn-sm" id="shareChallengeWa">تحدّى صاحبك واتساب</button>
-<button class="btn btn-outline btn-sm" id="shareChallengeTg">تحدّى صاحبك تليجرام</button>
-</div>
-</div>
-<div>
-<div class="form-group">
-<label>حط كود صاحبك هنا عشان تقارنوا نقاطكم</label>
-<input type="text" id="friendChallengeCode" placeholder="الصق كود صاحبك هنا">
-</div>
-<div class="actions" style="justify-content:flex-start;">
-<button class="btn btn-sm" id="compareChallengeBtn">مقارنة النتيجة</button>
-<button class="btn btn-outline btn-sm" id="clearFriendBtn">مسح</button>
-</div>
-<div class="versus-box" id="versusBox" style="display:none;">
-<div class="versus-row"><span id="vsMyName">أنت</span><span id="vsMyScore">0 نقطة</span></div>
-<div class="progress-wrap"><div class="progress-bar" id="vsMyBar"></div></div>
-<div class="versus-row"><span id="vsFriendName">صاحبك</span><span id="vsFriendScore">0 نقطة</span></div>
-<div class="progress-wrap"><div class="progress-bar" id="vsFriendBar"></div></div>
-<div id="vsStatus" style="text-align:center; color:var(--gold-light); font-weight:700; margin-top:8px;"></div>
-</div>
-</div>
 </div>
 </div>
 </section>
@@ -682,15 +657,16 @@ z-index: 999;
 <div class="form-group">
 <label>تصميم الكارت</label>
 <select id="cardTheme">
-<option value="navy">كحلي ملكي وذهبي</option>
-<option value="emerald">زمردي وذهبي</option>
-<option value="obsidian">ليلي فاخر</option>
-<option value="sunset">غسق رمضاني</option>
+<option value="night">ليلة رمضان</option>
+<option value="lantern">فوانيس</option>
+<option value="mihrab">محراب زمردي</option>
+<option value="light">فاتح هادئ</option>
 </select>
 </div>
 <div class="actions" style="justify-content:flex-start; margin-top:14px;">
 <button class="btn" id="downloadCard">تحميل الكارت PNG</button>
 <button class="btn btn-outline" id="shareCardText">مشاركة النص واتساب</button>
+<button class="btn btn-outline" id="shareCardImage">مشاركة الكارت كصورة</button>
 </div>
 </div>
 <div>
@@ -835,28 +811,37 @@ showToast(msg);
 const HISTORY_KEY = 'ramadanHistoryLog';
 const historyListEl = document.getElementById('historyList');
 function getHistory() {
-try { return JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'); } catch { return []; }
+  try {
+    const value = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+    return Array.isArray(value) ? value.filter(x => x && typeof x.action === 'string').slice(0, 40) : [];
+  } catch { return []; }
+}
+function saveHistory(list) {
+  try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 40))); }
+  catch { showToast('مساحة التخزين ممتلئة؛ تعذر حفظ السجل'); }
 }
 function addHistory(action) {
-const list = getHistory();
-const now = new Date();
-const timeStr = now.toLocaleString('ar-EG', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
-list.unshift({ action, time: timeStr });
-localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 40)));
-renderHistory();
+  const list = getHistory();
+  const now = new Date();
+  const timeStr = now.toLocaleString('ar-EG', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  list.unshift({ action: String(action), time: timeStr, timestamp: now.getTime() });
+  saveHistory(list);
+  renderHistory();
 }
 function renderHistory() {
-const list = getHistory();
-if (!list.length) {
-historyListEl.innerHTML = '<div class="history-item"><span>لا يوجد سجل محفوظ بعد — ابدأ بتحديد ورد أو مهمة أو تسبيح.</span></div>';
-return;
-}
-historyListEl.innerHTML = list.map(item => `
-<div class="history-item">
-<span>${item.action}</span>
-<small>${item.time}</small>
-</div>
-`).join('');
+  const list = getHistory();
+  historyListEl.replaceChildren();
+  if (!list.length) {
+    const item = document.createElement('div'); item.className = 'history-item';
+    const span = document.createElement('span'); span.textContent = 'لا يوجد نشاط محفوظ حتى الآن.';
+    item.appendChild(span); historyListEl.appendChild(item); return;
+  }
+  for (const entry of list) {
+    const row = document.createElement('div'); row.className = 'history-item';
+    const action = document.createElement('span'); action.textContent = entry.action;
+    const time = document.createElement('small'); time.textContent = entry.time || '';
+    row.append(action, time); historyListEl.appendChild(row);
+  }
 }
 document.getElementById('clearHistory').addEventListener('click', () => {
 localStorage.removeItem(HISTORY_KEY);
@@ -870,19 +855,19 @@ copyText(location.href, 'تم نسخ رابط الموقع');
 addHistory('نسخ رابط المرجع الرمضاني');
 });
 document.getElementById('shareSiteWa').addEventListener('click', () => {
-const msg = 'المرجع الرمضاني الشامل (مواقيت الصلاة، 30 حديث صحيح، ختمة القرآن، تحدي الأصحاب، الأدعية، كروت التهنئة): ' + location.href;
+const msg = 'المرجع الرمضاني الشامل (مواقيت الصلاة، 30 حديث صحيح، ختمة القرآن، الأدعية، كروت التهنئة): ' + location.href;
 addHistory('مشاركة رابط الموقع عبر واتساب');
 window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
 });
 
 const cityTimes = {
-borg: { Fajr: '04:49', Sunrise: '06:16', Dhuhr: '12:12', Asr: '15:36', Maghrib: '18:09', Isha: '19:26' },
-alex: { Fajr: '04:48', Sunrise: '06:15', Dhuhr: '12:11', Asr: '15:35', Maghrib: '18:08', Isha: '19:25' },
-cairo: { Fajr: '04:43', Sunrise: '06:09', Dhuhr: '12:06', Asr: '15:30', Maghrib: '18:03', Isha: '19:20' },
-giza: { Fajr: '04:43', Sunrise: '06:09', Dhuhr: '12:06', Asr: '15:30', Maghrib: '18:03', Isha: '19:20' },
-mansoura: { Fajr: '04:42', Sunrise: '06:08', Dhuhr: '12:05', Asr: '15:29', Maghrib: '18:02', Isha: '19:19' },
-tanta: { Fajr: '04:44', Sunrise: '06:10', Dhuhr: '12:07', Asr: '15:31', Maghrib: '18:04', Isha: '19:21' },
-aswan: { Fajr: '04:39', Sunrise: '05:59', Dhuhr: '11:59', Asr: '15:24', Maghrib: '17:58', Isha: '19:11' }
+borg: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' },
+alex: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' },
+cairo: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' },
+giza: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' },
+mansoura: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' },
+tanta: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' },
+aswan: { Fajr: '--:--', Sunrise: '--:--', Dhuhr: '--:--', Asr: '--:--', Maghrib: '--:--', Isha: '--:--' }
 };
 const prayerNamesAr = { Fajr: 'الفجر (السحور)', Sunrise: 'الشروق', Dhuhr: 'الظهر', Asr: 'العصر', Maghrib: 'المغرب (الإفطار)', Isha: 'العشاء' };
 const citySelect = document.getElementById('citySelect');
@@ -904,8 +889,17 @@ return d;
 
 function updatePrayers() {
 const times = cityTimes[citySelect.value];
+const keys = Object.keys(times || {});
+const valid = keys.length && keys.every(k => /^([01]\d|2[0-3]):[0-5]\d$/.test(times[k]));
+if (!valid) {
+  prayerGrid.replaceChildren();
+  nextPrayerLabel.textContent = 'المواقيت غير متاحة';
+  countdownTimer.textContent = '--:--:--';
+  prayerGrid.style.visibility = 'hidden';
+  document.querySelector('.countdown-box').style.visibility = 'visible';
+  return;
+}
 const now = new Date();
-const keys = Object.keys(times);
 let nextKey = null;
 let nextDate = null;
 for (const k of keys) {
@@ -920,7 +914,7 @@ prayerGrid.innerHTML = keys.map(k => `
 </div>
 `).join('');
 const diff = Math.max(0, Math.floor((nextDate - now) / 1000));
-if (diff === 0 && lastAlertKey !== nextKey + now.toDateString()) {
+if (diff === 0 && nextKey !== 'Sunrise' && lastAlertKey !== nextKey + now.toDateString()) {
 lastAlertKey = nextKey + now.toDateString();
 playChime('prayer');
 showToast('حان الآن وقت ' + prayerNamesAr[nextKey]);
@@ -965,11 +959,11 @@ const hadiths = [
 { t: 'كَانَ رَسُولُ اللَّهِ ﷺ يَعْتَكِفُ الْعَشْرَ الْأَوَاخِرَ مِنْ رَمَضَانَ.', n: 'عن ابن عمر رضي الله عنهما', s: 'متفق عليه', r: 'صحيح البخاري (2025) ومسلم (1171)' },
 { t: 'لَا يَتَقَدَّمَنَّ أَحَدُكُمْ رَمَضَانَ بِصَوْمِ يَوْمٍ أَوْ يَوْمَيْنِ إِلَّا أَنْ يَكُونَ رَجُلٌ كَانَ يَصُومُ صَوْمَهُ فَلْيَصُمْ ذَلِكَ الْيَوْمَ.', n: 'عن أبي هريرة رضي الله عنه', s: 'متفق عليه', r: 'صحيح البخاري (1914) ومسلم (1082)' },
 { t: 'فَرَضَ رَسُولُ اللَّهِ ﷺ زَكَاةَ الْفِطْرِ صَاعًا مِنْ تَمْرٍ أَوْ صَاعًا مِنْ شَعِيرٍ.', n: 'عن ابن عمر رضي الله عنهما', s: 'متفق عليه', r: 'صحيح البخاري (1503) ومسلم (984)' },
-{ t: 'الْمُؤْمِنُ يَأْكُلُ فِي مِعًى وَاحِدٍ وَالْكَافِرُ يَأْكُلُ فِي سَبْعَةِ أَمْعَاءٍ.', n: 'عن ابن عمر رضي الله عنهما', s: 'متفق عليه', r: 'صحيح البخاري (5393) ومسلم (2060)' },
+{ t: 'مَنْ صَامَ رَمَضَانَ ثُمَّ أَتْبَعَهُ سِتًّا مِنْ شَوَّالٍ كَانَ كَصِيَامِ الدَّهْرِ.', n: 'عن أبي أيوب الأنصاري رضي الله عنه', s: 'مسلم', r: 'صحيح مسلم (1164)' },
 { t: 'فَصْلُ مَا بَيْنَ صِيَامِنَا وَصِيَامِ أَهْلِ الْكِتَابِ أَكْلَةُ السَّحَرِ.', n: 'عن عمرو بن العاص رضي الله عنه', s: 'مسلم', r: 'صحيح مسلم (1096)' },
-{ t: 'إِذَا كَانَ أَحَدُكُمْ صَائِمًا فَدُعِيَ إِلَى طَعَامٍ فَلْيَقُلْ إِنِّي صَائِمٌ.', n: 'عن أبي هريرة رضي الله عنه', s: 'مسلم', r: 'صحيح مسلم (1150)' },
+{ t: 'إِذَا دُعِيَ أَحَدُكُمْ إِلَى طَعَامٍ وَهُوَ صَائِمٌ فَلْيَقُلْ إِنِّي صَائِمٌ.', n: 'عن أبي هريرة رضي الله عنه', s: 'مسلم', r: 'صحيح مسلم (1150)' },
 { t: 'مَنْ مَاتَ وَعَلَيْهِ صِيَامٌ صَامَ عَنْهُ وَلِيُّهُ.', n: 'عن عائشة رضي الله عنها', s: 'متفق عليه', r: 'صحيح البخاري (1952) ومسلم (1147)' },
-{ t: 'إِنَّ لَكَ أَجْرًا عَلَى قَدْرِ نَصَبِكَ وَنَفَقَتِكَ.', n: 'عن عائشة رضي الله عنها', s: 'مسلم', r: 'صحيح مسلم (1211)' }
+{ t: 'كَانَ رَسُولُ اللَّهِ ﷺ يَجْتَهِدُ فِي الْعَشْرِ الْأَوَاخِرِ مَا لَا يَجْتَهِدُ فِي غَيْرِهِ.', n: 'عن عائشة رضي الله عنها', s: 'مسلم', r: 'صحيح مسلم (1175)' }
 ];
 
 let filteredHadiths = [...hadiths];
@@ -997,7 +991,7 @@ btn.addEventListener('click', () => {
 document.querySelectorAll('#hadithFilters .chip').forEach(b => b.classList.remove('active'));
 btn.classList.add('active');
 const src = btn.dataset.src;
-filteredHadiths = src === 'الكل' ? [...hadiths] : hadiths.filter(h => h.s === src);
+filteredHadiths = hadiths.filter(h => src === 'الكل' || h.s === src || (h.s === 'متفق عليه' && (src === 'البخاري' || src === 'مسلم')));
 currentHadithIdx = 0;
 populateHadithSelect();
 renderHadith();
@@ -1028,7 +1022,18 @@ renderHadith();
 const quranGrid = document.getElementById('quranGrid');
 const quranProgressText = document.getElementById('quranProgressText');
 const quranProgressBar = document.getElementById('quranProgressBar');
-let quranDone = JSON.parse(localStorage.getItem('ramadanQuranDone') || '[]');
+const QURAN_KEY = 'ramadanQuranDone';
+function readQuranProgress() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(QURAN_KEY) || '[]');
+    return Array.isArray(raw) ? [...new Set(raw.map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 30))] : [];
+  } catch { return []; }
+}
+let quranDone = readQuranProgress();
+function saveQuranProgress() {
+  try { localStorage.setItem(QURAN_KEY, JSON.stringify(quranDone)); }
+  catch { showToast('تعذر حفظ تقدم الختمة على هذا الجهاز'); }
+}
 function renderQuran() {
 quranGrid.innerHTML = '';
 for (let i = 1; i <= 30; i++) {
@@ -1045,9 +1050,8 @@ quranDone.push(i);
 playChime('done');
 addHistory(`إتمام ورد اليوم ${i} (الجزء ${i})`);
 }
-localStorage.setItem('ramadanQuranDone', JSON.stringify(quranDone));
+saveQuranProgress();
 renderQuran();
-updateChallengeCode();
 });
 quranGrid.appendChild(div);
 }
@@ -1075,10 +1079,10 @@ playChime('done');
 addHistory('إنجاز مهمة: ' + tasks[idx]);
 } else {
 trackerDone = trackerDone.filter(x => x !== idx);
+addHistory('إلغاء إنجاز مهمة: ' + tasks[idx]);
 }
 localStorage.setItem('ramadanTrackerDone', JSON.stringify(trackerDone));
 trackerProgressBar.style.width = (trackerDone.length / tasks.length * 100) + '%';
-updateChallengeCode();
 });
 });
 trackerProgressBar.style.width = (trackerDone.length / tasks.length * 100) + '%';
@@ -1087,111 +1091,32 @@ document.getElementById('resetTracker').addEventListener('click', () => {
 trackerDone = [];
 localStorage.setItem('ramadanTrackerDone', JSON.stringify(trackerDone));
 renderTracker();
-updateChallengeCode();
 addHistory('إعادة ضبط مهام اليوم');
 showToast('تم تصفير مهام اليوم');
 });
 
-const myChallengeName = document.getElementById('myChallengeName');
-const myChallengeCode = document.getElementById('myChallengeCode');
-const friendChallengeCode = document.getElementById('friendChallengeCode');
-const versusBox = document.getElementById('versusBox');
-
-myChallengeName.value = localStorage.getItem('ramadanChallengeName') || 'أنا';
-function getMyScore() {
-return (quranDone.length * 10) + (trackerDone.length * 2);
-}
-function encodeChallenge(name, q, t) {
-const payload = `${name}|${q}|${t}`;
-return btoa(unescape(encodeURIComponent(payload)));
-}
-function decodeChallenge(code) {
-const str = decodeURIComponent(escape(atob(code.trim())));
-const [name, q, t] = str.split('|');
-return { name: name || 'صاحبك', q: Number(q) || 0, t: Number(t) || 0 };
-}
-function updateChallengeCode() {
-const name = myChallengeName.value.trim() || 'أنا';
-localStorage.setItem('ramadanChallengeName', name);
-myChallengeCode.value = encodeChallenge(name, quranDone.length, trackerDone.length);
-if (friendChallengeCode.value.trim()) compareChallenge();
-}
-function compareChallenge() {
-const raw = friendChallengeCode.value.trim();
-if (!raw) return;
-try {
-const f = decodeChallenge(raw);
-localStorage.setItem('ramadanFriendCode', raw);
-const myScore = getMyScore();
-const fScore = (f.q * 10) + (f.t * 2);
-const maxScore = Math.max(myScore, fScore, 10);
-document.getElementById('vsMyName').textContent = `${myChallengeName.value.trim() || 'أنا'} (قرآن: ${quranDone.length} | مهام: ${trackerDone.length})`;
-document.getElementById('vsMyScore').textContent = `${myScore} نقطة`;
-document.getElementById('vsMyBar').style.width = (myScore / maxScore * 100) + '%';
-document.getElementById('vsFriendName').textContent = `${f.name} (قرآن: ${f.q} | مهام: ${f.t})`;
-document.getElementById('vsFriendScore').textContent = `${fScore} نقطة`;
-document.getElementById('vsFriendBar').style.width = (fScore / maxScore * 100) + '%';
-const status = document.getElementById('vsStatus');
-if (myScore > fScore) status.textContent = `أنت متقدم بـ ${myScore - fScore} نقطة! استمر`;
-else if (fScore > myScore) status.textContent = `${f.name} متقدم بـ ${fScore - myScore} نقطة! يلا الحق`;
-else status.textContent = 'تعادل! ربنا يتقبل منكم';
-versusBox.style.display = 'block';
-} catch {
-showToast('كود صاحبك غير صحيح، تأكد من نسخه كاملاً');
-}
-}
-myChallengeName.addEventListener('input', updateChallengeCode);
-document.getElementById('copyChallengeCode').addEventListener('click', () => {
-copyText(myChallengeCode.value, 'تم نسخ كود التحدي');
-addHistory('نسخ كود التحدي لمشاركته مع الأصحاب');
-});
-document.getElementById('shareChallengeWa').addEventListener('click', () => {
-const msg = `بتحداك في رمضان!\nنقاطي الحالية: ${getMyScore()} نقطة (قرآن: ${quranDone.length}/30 جزء).\nحط كودي في قسم تحدي الأصحاب:\n${myChallengeCode.value}`;
-window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
-});
-document.getElementById('shareChallengeTg').addEventListener('click', () => {
-const msg = `بتحداك في رمضان!\nنقاطي الحالية: ${getMyScore()} نقطة (قرآن: ${quranDone.length}/30 جزء).\nكود التحدي:\n${myChallengeCode.value}`;
-window.open('https://t.me/share/url?url=' + encodeURIComponent(location.href) + '&text=' + encodeURIComponent(msg), '_blank');
-});
-document.getElementById('compareChallengeBtn').addEventListener('click', () => {
-compareChallenge();
-playChime('done');
-});
-document.getElementById('clearFriendBtn').addEventListener('click', () => {
-friendChallengeCode.value = '';
-localStorage.removeItem('ramadanFriendCode');
-versusBox.style.display = 'none';
-});
-const savedFriend = localStorage.getItem('ramadanFriendCode');
-if (savedFriend) friendChallengeCode.value = savedFriend;
-
 renderQuran();
 renderTracker();
-updateChallengeCode();
 
 const duas = [
-{ c: 'الإفطار', t: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ.' },
-{ c: 'الإفطار', t: 'اللهم إني لك صمت وعلى رزقك أفطرت فتقبل مني إنك أنت السميع العليم.' },
-{ c: 'الإفطار', t: 'اللهم إني أسألك برحمتك التي وسعت كل شيء أن تغفر لي.' },
-{ c: 'العشر الأواخر', t: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.' },
-{ c: 'العشر الأواخر', t: 'اللهم اعتق رقابنا ورقاب آبائنا وأمهاتنا من النار.' },
-{ c: 'العشر الأواخر', t: 'اللهم بلغنا ليلة القدر واجعلنا فيها من المقبولين.' },
-{ c: 'المغفرة', t: 'ربنا اغفر لنا ذنوبنا وإسرافنا في أمرنا وثبت أقدامنا.' },
-{ c: 'المغفرة', t: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.' },
-{ c: 'المغفرة', t: 'اللهم اغفر لي خطيئتي وجهلي وإسرافي في أمري كله.' },
-{ c: 'الرزق والبركة', t: 'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.' },
-{ c: 'الرزق والبركة', t: 'اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك.' },
-{ c: 'الرزق والبركة', t: 'اللهم بارك لنا في أوقاتنا وأعمارنا وأرزاقنا.' },
-{ c: 'الطمأنينة', t: 'يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.' },
-{ c: 'الطمأنينة', t: 'اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل.' },
-{ c: 'الطمأنينة', t: 'اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا وجلاء أحزاننا.' },
-{ c: 'الوالدين والأهل', t: 'رب ارحمهما كما ربياني صغيراً.' },
-{ c: 'الوالدين والأهل', t: 'ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً.' },
-{ c: 'القبول', t: 'ربنا تقبل منا إنك أنت السميع العليم وتب علينا إنك أنت التواب الرحيم.' },
-{ c: 'القبول', t: 'اللهم أعني على ذكرك وشكرك وحسن عبادتك.' },
-{ c: 'القبول', t: 'اللهم سلمنا لرمضان وسلم رمضان لنا وتسلمه منا متقبلاً.' },
-{ c: 'صلاح الحال', t: 'اللهم اهدنا فيمن هديت وعافنا فيمن عافيت وتولنا فيمن توليت.' },
-{ c: 'صلاح الحال', t: 'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.' }
+{ c: 'الإفطار', t: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ.', s: 'أبو داود 2357' },
+{ c: 'الإفطار', t: 'اللهم إني أسألك برحمتك التي وسعت كل شيء أن تغفر لي.', s: 'من قول عبد الله بن عمرو، ابن ماجه 1753 (مختلف في سنده)' },
+{ c: 'العشر الأواخر', t: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي.', s: 'الترمذي 3513' },
+{ c: 'المغفرة', t: 'ربنا اغفر لنا ذنوبنا وإسرافنا في أمرنا وثبت أقدامنا.', s: 'آل عمران: 147 (جزء من الآية)' },
+{ c: 'المغفرة', t: 'أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه.', s: 'أبو داود 1517، الترمذي 3577' },
+{ c: 'المغفرة', t: 'اللهم اغفر لي خطيئتي وجهلي وإسرافي في أمري كله.', s: 'البخاري 6398، مسلم 2719' },
+{ c: 'الرزق والبركة', t: 'اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.', s: 'ابن ماجه 925' },
+{ c: 'الرزق والبركة', t: 'اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك.', s: 'الترمذي 3563' },
+{ c: 'الطمأنينة', t: 'يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.', s: 'النسائي في الكبرى، الحاكم' },
+{ c: 'الطمأنينة', t: 'اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل.', s: 'البخاري 6369' },
+{ c: 'الطمأنينة', t: 'اللهم اجعل القرآن ربيع قلبي ونور صدري وجلاء حزني.', s: 'من دعاء أطول، أحمد 3712' },
+{ c: 'الوالدين والأهل', t: 'رب ارحمهما كما ربياني صغيراً.', s: 'الإسراء: 24' },
+{ c: 'الوالدين والأهل', t: 'ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماماً.', s: 'الفرقان: 74' },
+{ c: 'القبول', t: 'ربنا تقبل منا إنك أنت السميع العليم وتب علينا إنك أنت التواب الرحيم.', s: 'من البقرة: 127-128' },
+{ c: 'القبول', t: 'اللهم أعني على ذكرك وشكرك وحسن عبادتك.', s: 'أبو داود 1522' },
+{ c: 'القبول', t: 'اللهم سلمنا لرمضان وسلم رمضان لنا وتسلمه منا متقبلاً.', s: 'مأثور عن السلف' },
+{ c: 'صلاح الحال', t: 'اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت.', s: 'دعاء القنوت، أبو داود 1425' },
+{ c: 'صلاح الحال', t: 'ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار.', s: 'البقرة: 201' }
 ];
 const duaCats = ['الكل', ...new Set(duas.map(d => d.c))];
 const duaFilters = document.getElementById('duaFilters');
@@ -1207,6 +1132,7 @@ duasGrid.innerHTML = list.map(d => `
 <div class="dua-card">
 <span class="dua-cat">${d.c}</span>
 <div class="dua-text">${d.t}</div>
+<small style="color:var(--muted)">${d.s}</small>
 <div class="actions" style="justify-content:flex-start;">
 <button class="btn btn-outline btn-sm" onclick='copyText(${JSON.stringify(d.t)}, "تم نسخ الدعاء"); addHistory("نسخ دعاء: " + ${JSON.stringify(d.c)});'>نسخ</button>
 <button class="btn btn-outline btn-sm" onclick='addHistory("مشاركة دعاء: " + ${JSON.stringify(d.c)}); window.open("https://wa.me/?text=" + encodeURIComponent(${JSON.stringify(d.t)}), "_blank")'>مشاركة</button>
@@ -1257,79 +1183,169 @@ const cardTheme = document.getElementById('cardTheme');
 
 senderInput.value = localStorage.getItem('ramadanCardSender') || '';
 receiverInput.value = localStorage.getItem('ramadanCardReceiver') || '';
+cardTheme.value = localStorage.getItem('ramadanCardTheme') || 'night';
+greetingPreset.value = localStorage.getItem('ramadanGreetingPreset') || greetingPreset.value;
 
 const themes = {
-navy: ['#071226', '#162d54', '#d4af37'],
-emerald: ['#05211a', '#0f4c3a', '#e6c86e'],
-obsidian: ['#0b0b0f', '#1c1c28', '#d4af37'],
-sunset: ['#24122e', '#592c3e', '#f4c96b']
+  night:   { bg: ['#050b1f', '#1b2f63'], accent: '#f0cd6a', text: '#eef2fb' },
+  lantern: { bg: ['#2a1038', '#a14a45'], accent: '#ffd98a', text: '#fff6ea' },
+  mihrab:  { bg: ['#04201a', '#0f5a43'], accent: '#e6c86e', text: '#f2faf6' },
+  light:   { bg: ['#fbf6ea', '#efe3c6'], accent: '#8a6a1f', text: '#1f3a32' }
 };
 
 function wrapText(text, x, y, maxWidth, lineHeight) {
-const words = text.split(' ');
-let line = '';
-const lines = [];
-for (let i = 0; i < words.length; i++) {
-const test = line + words[i] + ' ';
-if (ctx.measureText(test).width > maxWidth && i > 0) {
-lines.push(line.trim());
-line = words[i] + ' ';
-} else {
-line = test;
+  let line = '';
+  for (const word of text.split(' ')) {
+    const test = line ? line + ' ' + word : word;
+    if (line && ctx.measureText(test).width > maxWidth) {
+      ctx.fillText(line, x, y);
+      y += lineHeight;
+      line = word;
+    } else line = test;
+  }
+  ctx.fillText(line, x, y);
 }
+
+function crescent(x, y) {
+  const c = document.createElement('canvas');
+  c.width = c.height = 240;
+  const g = c.getContext('2d');
+
+  g.fillStyle = ctx.fillStyle;
+  g.beginPath();
+  g.arc(120, 120, 85, 0, 2 * Math.PI);
+  g.fill();
+
+  g.globalCompositeOperation = 'destination-out';
+  g.beginPath();
+  g.arc(155, 95, 75, 0, 2 * Math.PI);
+  g.fill();
+
+  ctx.save();
+  ctx.shadowColor = ctx.fillStyle;
+  ctx.shadowBlur = 30;
+  ctx.drawImage(c, x - 120, y - 120);
+
+  // النجمة
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 10 : 24;
+    const a = -Math.PI / 2 + i * Math.PI / 5;
+    ctx.lineTo(x + 38 + r * Math.cos(a), y - 22 + r * Math.sin(a));
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 }
-lines.push(line.trim());
-lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+
+function lantern(x, y) {
+  ctx.beginPath();
+  ctx.moveTo(x, 40); ctx.lineTo(x, y);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x, y); ctx.lineTo(x + 32, y + 30); ctx.lineTo(x - 32, y + 30);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(x - 32, y + 36); ctx.lineTo(x + 32, y + 36); ctx.lineTo(x + 48, y + 80);
+  ctx.lineTo(x + 28, y + 130); ctx.lineTo(x - 28, y + 130); ctx.lineTo(x - 48, y + 80);
+  ctx.closePath();
+  ctx.globalAlpha = 0.3; ctx.fill();
+  ctx.globalAlpha = 1; ctx.stroke();
+  ctx.fillRect(x - 20, y + 136, 40, 10);
+}
+
+function drawDecor(name) {
+  if (name === 'night') {
+    [[150,180],[260,320],[190,450],[880,160],[800,300],[930,430],[370,130],[720,120],[110,700],[970,720]]
+      .forEach(([x, y], i) => {
+        ctx.beginPath();
+        ctx.arc(x, y, i % 2 ? 4 : 7, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+  }
+  if (name === 'lantern') { lantern(180, 190); lantern(900, 250); }
+  if (name === 'mihrab') {
+    ctx.globalAlpha = 0.09;
+    for (let x = 0; x <= 1080; x += 135) {
+      for (let y = 0; y <= 1080; y += 135) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.strokeRect(-36, -36, 72, 72);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeRect(-36, -36, 72, 72);
+        ctx.restore();
+      }
+    }
+    ctx.globalAlpha = 1;
+    ctx.beginPath();
+    ctx.moveTo(90, 1010); ctx.lineTo(90, 420);
+    ctx.quadraticCurveTo(90, 200, 540, 75);
+    ctx.quadraticCurveTo(990, 200, 990, 420);
+    ctx.lineTo(990, 1010);
+    ctx.closePath();
+    ctx.stroke();
+  }
 }
 
 function drawCard() {
-const [c1, c2, gold] = themes[cardTheme.value];
-const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-grad.addColorStop(0, c1);
-grad.addColorStop(1, c2);
-ctx.fillStyle = grad;
-ctx.fillRect(0, 0, canvas.width, canvas.height);
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const name = themes[cardTheme.value] ? cardTheme.value : 'night';
+  const t = themes[name];
+  const grad = ctx.createLinearGradient(0, 0, 0, 1080);
+  grad.addColorStop(0, t.bg[0]);
+  grad.addColorStop(1, t.bg[1]);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 1080, 1080);
 
-ctx.strokeStyle = gold;
-ctx.lineWidth = 4;
-ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
-ctx.lineWidth = 1.5;
-ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+  ctx.fillStyle = t.accent;
+  ctx.strokeStyle = t.accent;
+  ctx.lineWidth = 3;
+  drawDecor(name);
+  ctx.strokeRect(40, 40, 1000, 1000);
+  crescent(540, 240);
 
-ctx.fillStyle = gold;
-ctx.beginPath();
-ctx.arc(450, 102, 28, 0.3 * Math.PI, 1.85 * Math.PI);
-ctx.arc(460, 96, 22, 1.8 * Math.PI, 0.35 * Math.PI, true);
-ctx.fill();
+  ctx.direction = 'rtl';
+  ctx.textAlign = 'center';
+  ctx.font = '700 100px Amiri, serif';
+  ctx.fillText('رمضان كريم', 540, 455);
+  ctx.fillRect(440, 495, 200, 3);
 
-ctx.textAlign = 'center';
-ctx.fillStyle = gold;
-ctx.font = 'bold 54px Amiri, serif';
-ctx.fillText('رمضان كريم', 450, 190);
+  ctx.fillStyle = t.text;
+  ctx.font = '600 40px Cairo, sans-serif';
+  ctx.fillText(receiverInput.value.trim() || 'إلى من نحب', 540, 575, 780);
+  ctx.font = '42px Amiri, serif';
+  wrapText(greetingPreset.value, 540, 665, 760, 70);
 
-ctx.fillStyle = '#e7edf7';
-ctx.font = '28px Cairo, sans-serif';
-const rec = receiverInput.value.trim() || 'إلى من نحب';
-ctx.fillText(rec, 450, 246);
-
-ctx.font = '26px Amiri, serif';
-wrapText(greetingPreset.value, 450, 305, 680, 42);
-
-ctx.fillStyle = gold;
-ctx.font = 'bold 26px Cairo, sans-serif';
-const snd = senderInput.value.trim() || 'تقبل الله منا ومنكم';
-ctx.fillText('مع خالص التحيات: ' + snd, 450, 465);
+  ctx.fillStyle = t.accent;
+  ctx.font = '700 34px Cairo, sans-serif';
+  const snd = senderInput.value.trim() || 'تقبل الله منا ومنكم';
+  ctx.fillText('مع خالص التحيات: ' + snd, 540, 970, 780);
 }
 
-[senderInput, receiverInput, greetingPreset, cardTheme].forEach(el => {
-el.addEventListener('input', () => {
-localStorage.setItem('ramadanCardSender', senderInput.value);
-localStorage.setItem('ramadanCardReceiver', receiverInput.value);
-drawCard();
-});
-});
-document.getElementById('downloadCard').addEventListener('click', () => {
-drawCard();
+let cardFontsReady = Promise.resolve();
+if (document.fonts && document.fonts.load) {
+  cardFontsReady = Promise.all([
+    document.fonts.load('700 100px Amiri', 'رمضان كريم'),
+    document.fonts.load('600 40px Cairo', 'تهنئة رمضان')
+  ]).catch(() => undefined);
+}
+async function renderCardWhenReady() {
+  await cardFontsReady;
+  drawCard();
+}
+[senderInput, receiverInput].forEach(el => el.addEventListener('input', () => {
+  localStorage.setItem('ramadanCardSender', senderInput.value);
+  localStorage.setItem('ramadanCardReceiver', receiverInput.value);
+  drawCard();
+}));
+[greetingPreset, cardTheme].forEach(el => el.addEventListener('change', () => {
+  localStorage.setItem('ramadanGreetingPreset', greetingPreset.value);
+  localStorage.setItem('ramadanCardTheme', cardTheme.value);
+  renderCardWhenReady();
+}));
+document.getElementById('downloadCard').addEventListener('click', async () => {
+await renderCardWhenReady();
 const link = document.createElement('a');
 link.download = 'ramadan-card.png';
 link.href = canvas.toDataURL('image/png');
@@ -1344,12 +1360,100 @@ const txt = `رمضان كريم 🌙\nإلى: ${rec}\n\n${greetingPreset.value}
 addHistory('مشاركة نص كارت التهنئة');
 window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank');
 });
-drawCard();
-
+renderCardWhenReady();
+document.getElementById('shareCardImage').addEventListener('click', async () => {
+  await renderCardWhenReady();
+  canvas.toBlob(async blob => {
+    if (!blob) { showToast('تعذر تجهيز صورة الكارت'); return; }
+    const file = typeof File !== 'undefined' ? new File([blob], 'ramadan-card.png', { type: 'image/png' }) : null;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        addHistory('مشاركة كارت التهنئة كصورة');
+        return;
+      } catch (e) {
+        if (e.name === 'AbortError') return; // المستخدم قفل القائمة
+      }
+    }
+    const link = document.createElement('a');
+    link.download = 'ramadan-card.png';
+    const imageUrl = URL.createObjectURL(blob);
+    link.href = imageUrl;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(imageUrl), 1000);
+    showToast('تم تجهيز الصورة؛ ابعتها من المعرض');
+  }, 'image/png');
+});
 document.getElementById('copyWaUser').addEventListener('click', () => {
 copyText('@3bdallah2007', 'تم نسخ يوزر واتساب @3bdallah2007');
 addHistory('نسخ يوزر واتساب @3bdallah2007');
 });
+</script>
+<script>
+const cityNames = { borg:'Borg El Arab', alex:'Alexandria', cairo:'Cairo', giza:'Giza', mansoura:'Mansoura', tanta:'Tanta', aswan:'Aswan' };
+const prayerStatus = document.createElement('p');
+prayerStatus.style.cssText = 'text-align:center; margin-top:10px; color:var(--muted)';
+document.querySelector('#prayers .card').appendChild(prayerStatus);
+let loadedFor = '';
+
+function showTimes(visible, msg) {
+  prayerGrid.style.visibility = visible ? 'visible' : 'hidden';
+  document.querySelector('.countdown-box').style.visibility = visible ? 'visible' : 'hidden';
+  prayerStatus.textContent = msg;
+}
+
+async function loadTimes() {
+  const city = citySelect.value;
+  const n = new Date();
+  const date = `${String(n.getDate()).padStart(2,'0')}-${String(n.getMonth()+1).padStart(2,'0')}-${n.getFullYear()}`;
+  const wanted = city + date;
+  if (wanted === loadedFor) return;
+  loadedFor = wanted;
+  showTimes(false, 'جاري تحميل المواقيت من الإنترنت...');
+  updatePrayers();
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    let res;
+    try {
+      res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${date}?city=${encodeURIComponent(cityNames[city])}&country=Egypt&method=5`, { cache: 'no-store', signal: controller.signal });
+    } finally { clearTimeout(timeout); }
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const body = await res.json();
+    const timings = body && body.data && body.data.timings;
+    const newTimes = {};
+    for (const key of Object.keys(cityTimes[city])) {
+      const value = timings && timings[key];
+      const match = typeof value === 'string' && value.match(/^(\d{1,2}:\d{2})/);
+      if (!match || !/^([01]\d|2[0-3]):[0-5]\d$/.test(match[1])) throw new Error('Invalid prayer time: ' + key);
+      newTimes[key] = match[1];
+    }
+    if (wanted !== loadedFor || city !== citySelect.value) return;
+    Object.assign(cityTimes[city], newTimes);
+    updatePrayers();
+    showTimes(true, 'المواقيت من Aladhan، والمرجع النهائي هو الجهة الرسمية.');
+  } catch (error) {
+    if (wanted !== loadedFor) return;
+    loadedFor = '';
+    for (const key of Object.keys(cityTimes[city])) cityTimes[city][key] = '--:--';
+    updatePrayers();
+    showTimes(false, 'لا يوجد اتصال أو تعذر التحقق من المواقيت؛ لن نعرض وقتاً غير مؤكد.');
+  }
+}
+
+function resetTrackerDaily() {
+  const today = new Date().toDateString();
+  if (localStorage.getItem('ramadanTrackerDate') === today) return;
+  localStorage.setItem('ramadanTrackerDate', today);
+  localStorage.setItem('ramadanTrackerDone', '[]');
+  trackerDone = [];
+  renderTracker();
+}
+
+citySelect.addEventListener('change', loadTimes);
+loadTimes();
+resetTrackerDaily();
+setInterval(() => { loadTimes(); resetTrackerDaily(); }, 60000);
 </script>
 </body>
 </html>
